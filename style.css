@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #e6cfd3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+/* LOCAL GIF */
+.local-gif {
+  width: 250px;
+  display: block;
+  margin: 0 auto;               /* centers horizontally */
+  border-radius: 15px;           /* cute rounded corners */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* soft shadow */
+}
+
+/* If you want it vertically centered with the rest of content */
+.question-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;          /* centers all content horizontally */
+  text-align: center;
+}
+
+/* BUTTON ROW (CLEAN ALIGNMENT) */
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* BUTTON STYLE */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* YES */
+.yes-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+/* NO */
+.no-btn {
+  background: #ff4d4d;
+  color: white;
+  position: relative;
+}
+
+/* RESULT */
+.result-container {
+  opacity: 0;               /* hidden initially */
+  transform: scale(10.8);    /* small zoom effect */
+  transition: opacity 0.5s ease, transform 0.5s ease; /* smooth transition */
+  text-align: center;
+  pointer-events: none;     /* ignore clicks while hidden */
+}
+
+.result-container.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;     /* enable interaction when visible */
+}
+/* RESULT */
+.result-container {
+  opacity: 0;                      /* hidden */
+  transform: scale(0.5) translateY(20px); /* small pop + slide from bottom */
+  transition: 
+    opacity 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55), /* smooth bounce */
+    transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  text-align: center;
+  pointer-events: none;            /* disable until visible */
+  font-family: 'Comic Sans MS', cursive, sans-serif; /* cute font */
+  color: #ff69b4;                  /* pinkish cute text */
+  font-size: 28px;
+  margin-top: 15px;
+}
+
+.result-container.show {
+  opacity: 1;
+  transform: scale(1) translateY(0); /* final pop-in */
+  pointer-events: auto;
+}
+
+/* GIF result */
+.gif-result {
+  width: 250px;
+  margin-top: 10px;
+  border-radius: 15px;       /* rounded for cute look */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* soft shadow */
+}
